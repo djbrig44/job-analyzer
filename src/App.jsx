@@ -55,6 +55,7 @@ const SOURCES = [
   { id: "netflix",   name: "Netflix",            url: "https://explore.jobs.netflix.net/careers",              color: "#E50914" },
   { id: "aihumanjobs", name: "AI Human Jobs",    url: "https://aihumanjobs.com/",                              color: "#80ED99" },
   { id: "aijobsai", name: "AIJobs.ai",           url: "https://aijobs.ai/marketing",                           color: "#F4A261" },
+  { id: "luminate",  name: "Luminate",           url: "https://luminatedata.com/careers/",                     color: "#00B4D8" },
   { id: "manual",    name: "Manual",             url: "",                                                      color: "#CDB4DB" },
 ];
 
@@ -677,6 +678,7 @@ Return ONLY the JSON object.`;
                   netflix:   { status: "⚠ No Public Feed",      note: "Eightfold portal; jobs API needs OAuth. Check explore.jobs.netflix.net manually.", ok: false },
                   aihumanjobs: { status: "✓ Auto-Scraped",      note: "Public JSON of non-engineering roles from ~33 AI companies' ATS boards. Global; filters cut hard.", ok: true },
                   aijobsai:  { status: "✓ Auto-Scraped",        note: "Server-rendered marketing tag, paginated. ATS copies win dedup.", ok: true },
+                  luminate:  { status: "✓ Auto-Scraped",        note: "Greenhouse board \"luminate\". Entertainment data & insights (music, film, TV).", ok: true },
                   manual:    { status: "✎ Manual",              note: "Recruiter and direct-outreach applications entered by hand.", ok: true },
                 }[s.id] || { status: "—", note: "", ok: false };
                 return (
