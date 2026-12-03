@@ -765,6 +765,9 @@ const SOURCE_TRACKS = {
   builtinla: "entertainment-ai",
   aihumanjobs: "entertainment-ai",
   aijobsai: "entertainment-ai",
+  // Entertainment data & insights (music, film, TV) — closer to the
+  // entertainment-ai profile than to label marketing
+  luminate: "entertainment-ai",
 };
 const ENT_AI_COMPANY_RE = /spotify|youtube|tiktok|meta|google|apple|amazon|netflix|tubi|roku|snap|adobe/i;
 const ENT_AI_TITLE_RE = /\b(AI|GTM|go-to-market|product marketing|creator|partnerships|growth)\b/i;
@@ -1091,7 +1094,10 @@ function filterByLocation(jobs) {
 // aggregator's copy (company "Insomniac", title "Marketing Campaign
 // Specialist"). On collision the employer-ATS copy wins and the loser's URL is
 // kept in altUrls.
-const ATS_SOURCES = new Set(["umg", "wmg", "sony", "livenation", "bmg", "concord"]);
+const ATS_SOURCES = new Set([
+  "umg", "wmg", "sony", "livenation", "bmg", "concord",
+  "suno", "elevenlabs", "runway", "higgsfield", "circle", "lumaai", "tubi", "luminate",
+]);
 // Guard so a dash inside an ordinary title ("Sr. Manager - Digital Marketing")
 // is not mistaken for a brand prefix
 const ROLE_WORDS = /\b(manager|director|coordinator|vp|vice|president|head|chief|senior|sr|jr|junior|lead|principal|executive|specialist|analyst|assistant|associate|intern|officer|producer|engineer|designer|representative|supervisor)\b/i;
@@ -1181,7 +1187,7 @@ function carryOverUnscraped(enrichedJobs, existingJobs) {
 const SCRAPER_SOURCES = [
   "mbw", "rostr", "doorsopen", "digilogue", "umg", "concord", "bmg", "livenation", "wmg", "sony",
   "suno", "elevenlabs", "runway", "higgsfield", "circle", "lumaai", "tubi", "builtinla",
-  "aihumanjobs", "aijobsai",
+  "aihumanjobs", "aijobsai", "luminate",
 ];
 
 async function scrapeAllJobs() {
@@ -1209,6 +1215,7 @@ async function scrapeAllJobs() {
       scrapeBuiltInLA(),
       scrapeAIHumanJobs(),
       scrapeAIJobsAI(),
+      scrapeGreenhouse({ slug: "luminate", source: "luminate", company: "Luminate" }),
     ]);
     const allJobs = scraperResults.flat();
     // Filter out junk CTA entries
